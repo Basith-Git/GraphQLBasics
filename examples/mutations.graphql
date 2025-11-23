@@ -1,0 +1,142 @@
+# GraphQL Mutation Examples
+
+## User Mutations
+
+### Create User
+```graphql
+mutation {
+  createUser(input: {
+    firstName: "John"
+    lastName: "Doe"
+    email: "john.doe@example.com"
+  }) {
+    id
+    firstName
+    lastName
+    email
+    createdAt
+  }
+}
+```
+
+### Update User
+```graphql
+mutation {
+  updateUser(
+    id: 1
+    input: {
+      firstName: "Jane"
+      lastName: "Smith"
+    }
+  ) {
+    id
+    firstName
+    lastName
+    email
+    updatedAt
+  }
+}
+```
+
+### Delete User
+```graphql
+mutation {
+  deleteUser(id: 1)
+}
+```
+
+## Post Mutations
+
+### Create Post
+```graphql
+mutation {
+  createPost(input: {
+    title: "My First GraphQL Post"
+    content: "This is the content of my first post about GraphQL."
+    authorId: 1
+    isPublished: true
+    tagIds: [1, 2]
+  }) {
+    id
+    title
+    content
+    isPublished
+    author {
+      firstName
+      lastName
+    }
+    tags {
+      name
+    }
+    createdAt
+  }
+}
+```
+
+### Update Post
+```graphql
+mutation {
+  updatePost(
+    id: 1
+    input: {
+      title: "Updated Post Title"
+      content: "Updated content here"
+      isPublished: true
+      tagIds: [1, 3]
+    }
+  ) {
+    id
+    title
+    content
+    isPublished
+    updatedAt
+    tags {
+      name
+    }
+  }
+}
+```
+
+### Delete Post
+```graphql
+mutation {
+  deletePost(id: 1)
+}
+```
+
+### Publish Post
+```graphql
+mutation {
+  publishPost(id: 1) {
+    id
+    title
+    isPublished
+  }
+}
+```
+
+## Multiple Mutations in One Request
+
+```graphql
+mutation {
+  createUser: createUser(input: {
+    firstName: "Alice"
+    lastName: "Johnson"
+    email: "alice@example.com"
+  }) {
+    id
+    firstName
+  }
+  
+  createPost: createPost(input: {
+    title: "New Post"
+    content: "Content"
+    authorId: 1
+    isPublished: true
+  }) {
+    id
+    title
+  }
+}
+```
+

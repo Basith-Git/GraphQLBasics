@@ -1,0 +1,192 @@
+# GraphQL Query Examples
+
+## Basic Queries
+
+### Get User by ID
+```graphql
+query {
+  user(id: 1) {
+    id
+    firstName
+    lastName
+    email
+    createdAt
+  }
+}
+```
+
+### Get All Users
+```graphql
+query {
+  allUsers {
+    id
+    firstName
+    lastName
+    email
+  }
+}
+```
+
+### Get Users with Pagination
+```graphql
+query {
+  users(pageNumber: 1, pageSize: 10) {
+    items {
+      id
+      firstName
+      lastName
+    }
+    totalCount
+    pageNumber
+    pageSize
+    totalPages
+    hasNextPage
+    hasPreviousPage
+  }
+}
+```
+
+## Post Queries
+
+### Get Post by ID
+```graphql
+query {
+  post(id: 1) {
+    id
+    title
+    content
+    isPublished
+    createdAt
+    author {
+      id
+      firstName
+      lastName
+      email
+    }
+    comments {
+      id
+      content
+      createdAt
+      author {
+        firstName
+        lastName
+      }
+    }
+    tags {
+      id
+      name
+      description
+    }
+  }
+}
+```
+
+### Get Posts with Pagination
+```graphql
+query {
+  posts(pageNumber: 1, pageSize: 10) {
+    items {
+      id
+      title
+      content
+      createdAt
+      author {
+        firstName
+        lastName
+      }
+    }
+    totalCount
+    pageNumber
+    pageSize
+    totalPages
+  }
+}
+```
+
+### Get Posts with Filtering
+```graphql
+query {
+  posts(
+    pageNumber: 1
+    pageSize: 10
+    searchTerm: "GraphQL"
+    isPublished: true
+  ) {
+    items {
+      id
+      title
+      content
+    }
+    totalCount
+  }
+}
+```
+
+### Get Posts with Sorting
+```graphql
+query {
+  posts(
+    pageNumber: 1
+    pageSize: 10
+    sortBy: "createdAt"
+    sortDirection: DESC
+  ) {
+    items {
+      id
+      title
+      createdAt
+    }
+  }
+}
+```
+
+### Get Posts by Author
+```graphql
+query {
+  postsByAuthor(authorId: 1) {
+    id
+    title
+    content
+    isPublished
+    tags {
+      name
+    }
+  }
+}
+```
+
+## Complex Nested Queries
+
+### Get User with All Posts and Comments
+```graphql
+query {
+  user(id: 1) {
+    id
+    firstName
+    lastName
+    posts {
+      id
+      title
+      content
+      comments {
+        id
+        content
+        author {
+          firstName
+        }
+      }
+      tags {
+        name
+      }
+    }
+    comments {
+      id
+      content
+      post {
+        title
+      }
+    }
+  }
+}
+```
+

@@ -1,0 +1,126 @@
+# GraphQL Subscription Examples
+
+## Post Subscriptions
+
+### Subscribe to New Posts
+```graphql
+subscription {
+  onPostCreated {
+    id
+    title
+    content
+    createdAt
+    author {
+      id
+      firstName
+      lastName
+    }
+    tags {
+      name
+    }
+  }
+}
+```
+
+### Subscribe to Post Updates
+```graphql
+subscription {
+  onPostUpdated {
+    id
+    title
+    content
+    isPublished
+    updatedAt
+    author {
+      firstName
+    }
+  }
+}
+```
+
+### Subscribe to Comments on Specific Post
+```graphql
+subscription {
+  onCommentAdded(postId: 1) {
+    id
+    content
+    createdAt
+    author {
+      id
+      firstName
+      lastName
+    }
+    post {
+      id
+      title
+    }
+  }
+}
+```
+
+## Using Subscriptions
+
+### Step 1: Establish WebSocket Connection
+Connect to: `ws://localhost:5000/graphql`
+
+### Step 2: Send Subscription Query
+```graphql
+subscription {
+  onPostCreated {
+    id
+    title
+  }
+}
+```
+
+### Step 3: Receive Real-time Updates
+When a new post is created, you'll automatically receive:
+```json
+{
+  "data": {
+    "onPostCreated": {
+      "id": 5,
+      "title": "New Post Title"
+    }
+  }
+}
+```
+
+## Testing Subscriptions
+
+### Using GraphQL Playground
+1. Open GraphQL Playground at `http://localhost:5000/graphql`
+2. Click on "Subscriptions" tab
+3. Enter subscription query
+4. In another tab, execute a mutation that triggers the subscription
+5. Watch the subscription receive the update in real-time
+
+### Example Flow
+
+**Tab 1 - Subscription:**
+```graphql
+subscription {
+  onPostCreated {
+    id
+    title
+  }
+}
+```
+
+**Tab 2 - Mutation (triggers subscription):**
+```graphql
+mutation {
+  createPost(input: {
+    title: "New Post"
+    content: "Content"
+    authorId: 1
+    isPublished: true
+  }) {
+    id
+    title
+  }
+}
+```
+
+**Result:** Tab 1 will automatically receive the new post data.
+
